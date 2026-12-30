@@ -29,7 +29,7 @@ Depois de aberto uma vez, funciona sem rede: a maré, o sol e a lua são calcula
 
 | O quê | Fonte |
 | --- | --- |
-| Vento, rajadas, chuva, temperatura, pressão | [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). Se falhar, [MET Norway](https://api.met.no/) (CC BY 4.0), sem rajadas |
+| Vento, rajadas, chuva, temperatura, pressão | [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), lidos sobre o mar nos sítios expostos, porque o ponto em terra dá vento a menos. Se falhar, [MET Norway](https://api.met.no/) (CC BY 4.0), sem rajadas |
 | Ondas e temperatura da água | [Open-Meteo Marine](https://open-meteo.com/en/docs/marine-weather-api) (CC BY 4.0), lidas ao largo, a cerca de 25 km da costa |
 | Avisos meteorológicos | [IPMA](https://api.ipma.pt/) |
 | Marés | Calculadas aqui, com constantes ajustadas à tabela de 2026 do [Instituto Hidrográfico](https://www.hidrografico.pt/) |

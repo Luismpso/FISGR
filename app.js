@@ -199,7 +199,7 @@ function pe() {
 function fresco() {
   const i = E.emitido ? (agora() - E.emitido) / HORA : null, velha = i != null && i >= 20 && `previsão com ${i < 36 ? '1 dia' : Math.round(i / 24) + ' dias'}`;
   $('fresco').innerHTML = aCarregar.size ? 'a atualizar…' : i == null ? (E.falhou ? '<b class="tag">sem previsão</b><br>tentar outra vez' : '')
-    : E.falhou ? `<b class="tag">sem ligação</b><br>${velha || 'previsão das ' + hm(E.emitido)}` : velha ? `<b class="tag">${velha}</b>` : i < 0.1 ? 'atualizado<br>agora mesmo' : `atualizado<br>às ${hm(E.emitido)}`;
+    : E.falhou ? `<b class="tag">sem ligação</b><br>${velha || 'previsão das ' + hm(E.emitido)}` : velha ? `<b class="tag">${velha}</b>` : i < 0.1 ? 'atualizado<br>agora' : `atualizado<br>às ${hm(E.emitido)}`;
 }
 function vDia() {
   const c = ctx(P.local, E.ymd);
@@ -393,19 +393,22 @@ $('b-gps').onclick = () => {
   navigator.geolocation.getCurrentPosition(p => {
     const lat = +p.coords.latitude.toFixed(3), lon = +p.coords.longitude.toFixed(3), d = l => Math.hypot(l.lat - lat, (l.lon - lon) * Math.cos(lat * Math.PI / 180)), v = [...LOCAIS].sort((a, b) => d(a) - d(b))[0];
     const id = 'gps' + Math.round(lat * 100) + Math.round(-lon * 100);
-    P.extra = P.extra.filter(x => x.id !== id).concat({ id, nome: `Aqui, perto de ${v.nome}`, zona: 'Os meus', lat, lon, mar: v.mar, porto: v.porto, exp: Math.max(1, v.exp), modo: v.modo, area: v.area, dados: id });
+    P.extra = P.extra.filter(x => x.id !== id).concat({ id, nome: `Perto de ${v.nome}`, zona: 'Os meus', lat, lon, mar: v.mar, porto: v.porto, exp: Math.max(1, v.exp), modo: v.modo, area: v.area, dados: id });
     P.local = id; grava(); $('gps-m').textContent = ''; $('dlg').close(); carrega(); desenha();
   }, () => { $('gps-m').textContent = 'O telemóvel não deu a localização.'; }, { enableHighAccuracy: true, timeout: 12000 });
 };
 
 /* ---------- Previsão em direto: Open-Meteo (reserva: MET Norway) e avisos do IPMA ---------- */
-const pedido = async u => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json(); };
+const pedido = async (u, repete) => { // desiste ao fim de 12 s, porque no pesqueiro a rede às vezes fica presa
+  try { const r = await fetch(u, { signal: AbortSignal.timeout?.(12000) }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+  catch (e) { if (!repete || navigator.onLine === false) throw e; await new Promise(ok => setTimeout(ok, 1500)); return pedido(u); }
+};
 const red = (v, c = 0) => v == null ? null : +v.toFixed(c);
 async function aoVivo(l) {
   const q = 'past_days=1&forecast_days=11&timezone=GMT&timeformat=unixtime', o = { id: l.dados };
-  const mar = pedido(`https://marine-api.open-meteo.com/v1/marine?latitude=${l.mar[0]}&longitude=${l.mar[1]}&hourly=wave_height,wave_period,wave_direction,sea_surface_temperature&cell_selection=sea&${q}`).catch(() => null);
+  const mar = pedido(`https://marine-api.open-meteo.com/v1/marine?latitude=${l.mar[0]}&longitude=${l.mar[1]}&hourly=wave_height,wave_period,wave_direction,sea_surface_temperature&cell_selection=sea&${q}`, true).catch(() => null);
   try {
-    const h = (await pedido(`https://api.open-meteo.com/v1/forecast?latitude=${l.lat}&longitude=${l.lon}&hourly=temperature_2m,precipitation,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&${q}`)).hourly;
+    const h = (await pedido(`https://api.open-meteo.com/v1/forecast?latitude=${l.lat}&longitude=${l.lon}&hourly=temperature_2m,precipitation,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&cell_selection=${l.exp ? 'sea' : 'land'}&${q}`)).hourly;
     Object.assign(o, { t0: h.time[0], tempo: 'Open-Meteo', vento: h.wind_speed_10m, raj: h.wind_gusts_10m, dir: h.wind_direction_10m, chuva: h.precipitation, temp: h.temperature_2m, nuv: h.cloud_cover, pres: h.pressure_msl });
   } catch { // reserva: MET Norway, sem rajadas
     const s = (await pedido(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${l.lat.toFixed(3)}&lon=${l.lon.toFixed(3)}`)).properties.timeseries.map(x => { const d = x.data, i = d.instant.details, c = d.next_1_hours ? d.next_1_hours.details.precipitation_amount : d.next_6_hours ? d.next_6_hours.details.precipitation_amount / 6 : null; return { t: Date.parse(x.time) / 1000, v: i.wind_speed * 3.6, g: i.wind_from_direction, T: i.air_temperature, n: i.cloud_area_fraction, p: i.air_pressure_at_sea_level, c }; });
@@ -427,7 +430,7 @@ async function avisosVivo() {
 }
 const VALIDADE = HORA; // de quanto em quanto tempo volta a pedir a previsão
 async function carrega(forca) {
-  const velho = z => forca || !E.dados[z] || !E.dados[z].em || agora() - E.dados[z].em > VALIDADE;
+  const velho = z => forca || !E.dados[z] || agora() - E.dados[z].em > (E.dados[z].semMar ? 60 : VALIDADE);
   const pede = [P.local, ...P.fav].map(L).filter((l, i, a) => a.findIndex(x => x.dados === l.dados) === i && velho(l.dados) && !aCarregar.has(l.dados));
   if (forca || agora() - E.avisosEm > 1800) avisosVivo().then(a => { E.avisos = a; E.avisosEm = agora(); memo.clear(); desenha(); }).catch(() => {});
   if (!pede.length) return;
