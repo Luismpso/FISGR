@@ -1,0 +1,27 @@
+{
+  "name": "FISGR, vou à pesca?",
+  "short_name": "FISGR",
+  "description": "Marés, mar, vento e as melhores horas para pescar na costa portuguesa, hoje e nos próximos dez dias.",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07298a",
+  "theme_color": "#07298a",
+  "categories": ["sports", "weather"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "docs/dia.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "O dia: maré, avisos e melhor hora" },
+    { "src": "docs/dias.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Os próximos dez dias" },
+    { "src": "docs/mares.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Marés do mês" }
+  ],
+  "shortcuts": [
+    { "name": "Próximos 10 dias", "url": "./#dias" },
+    { "name": "Tabela de marés", "url": "./#mares" },
+    { "name": "Registar um peixe", "url": "./#diario" }
+  ]
+}

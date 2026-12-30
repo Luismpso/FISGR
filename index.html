@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>FISGR, vou à pesca?</title>
+<meta name="description" content="Marés, mar, vento e as melhores horas para pescar na costa portuguesa, hoje e nos próximos dez dias.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070e24" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FISGR">
+<meta property="og:title" content="FISGR, vou à pesca?">
+<meta property="og:description" content="Marés, mar, vento e as melhores horas para pescar na costa portuguesa.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://luismpso.github.io/FISGR/icones/partilha.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="preload" href="tipos/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="tipos/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Sofia Sans";font-weight:400 700;font-display:swap;src:url(tipos/sofia-sans.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Sofia Sans";font-style:italic;font-weight:400;font-display:swap;src:url(tipos/sofia-sans-italico.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Sofia Sans Semi Condensed";font-weight:400 700;font-display:swap;src:url(tipos/sofia-sans-semi-condensed.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:700 800;font-display:swap;src:url(tipos/sofia-sans-extra-condensed.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+:root{color-scheme:light dark;--papel:light-dark(#fff,#070e24);--tinta:light-dark(#0a1a3a,#e8eefc);--suave:light-dark(#4b5a78,#a3b3d6);--linha:light-dark(#d7deea,#22305a);--campo:light-dark(#edf2fc,#101b3c);
+--mar:light-dark(#0b43cf,#1a47b8);--fundo:light-dark(#07298a,#0c2468);--mudo:light-dark(#1a45b4,#1b3a90);--espuma:#cfdcff;--boia:#ff4f1f;--alerta:light-dark(#a90f2a,#ff9aa6);--alertaf:light-dark(#fdeaed,#3b1020);--foco:light-dark(#0b43cf,#a9c1ff);--marca:light-dark(#0b43cf,#a9c1ff);--lua:light-dark(#fff,#e8eefc);--sombra:light-dark(#0a1a3a,#070e24)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 "Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%}
+h1,h2,h3,.num{font-family:"Sofia Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:0}
+h1{font-size:clamp(34px,9.4vw,52px);text-wrap:balance}h2{font-size:28px}h3{font-size:22px}p{margin:0}
+.faixa{padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px));max-width:1240px;margin-inline:auto}
+.bloco{padding-block:28px}.suave{color:var(--suave)}.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}button,a,summary,label{touch-action:manipulation}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:6px}
+a{color:inherit;text-underline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topo{display:flex;align-items:center;gap:12px;padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:4px}
+.local{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:19px;text-align:left}.local svg{flex:none}
+.marca{font:800 27px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;color:var(--marca);letter-spacing:.01em;padding-right:12px;border-right:1px solid var(--linha)}
+.fresco{margin-left:auto;min-height:44px;font-size:14px;color:var(--suave);text-align:right;line-height:1.25}
+.abas{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;background:var(--fundo);color:var(--espuma);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+.abas a{flex:1;display:grid;justify-items:center;gap:2px;padding:6px 0 4px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:600;min-height:52px}
+.abas svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.abas a[aria-current]{background:#fff;color:#07298a}
+@media(min-width:900px){body{padding-bottom:0}.abas{position:static;background:none;color:var(--tinta);padding:0;margin-left:16px;gap:4px}.abas a{display:flex;align-items:center;white-space:nowrap;gap:8px;padding:0 14px;min-height:44px;font-size:16px}.abas a[aria-current]{background:var(--fundo);color:#fff}.topo{padding-bottom:10px}}
+</style>
+<header class="topo faixa">
+  <span class="marca">FISGR</span>
+  <button class="local" id="b-local" aria-haspopup="dialog"><span id="n-local">Escolher local</span><svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l5 5 5-5"/></svg></button>
+  <nav class="abas" id="abas" aria-label="Secções">
+    <a href="#dia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M12 7c3 1 4 3.5 4 5.5S14 18 12 19c-2-1-4-4-4-6.5S9 8 12 7zM8 12.5h8M3 21c1.5-1.3 3-1.3 4.5 0s3 1.3 4.5 0 3-1.3 4.5 0 3 1.3 4.5 0"/></svg>Dia</a>
+    <a href="#dias"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2.5V6M16 2.5V6M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></svg>10 dias</a>
+    <a href="#mares"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.5 5-1.5M2 14c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.5 5-1.5M2 20c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.5 5-1.5"/></svg>Marés</a>
+    <a href="#peixes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12c3-5 7-6.5 10.5-6 3 .5 5 3 5.5 6-.5 3-2.5 5.5-5.5 6-3.5.5-7.5-1-10.5-6zM18.5 12L22 7.5v9zM8 11h.01M11 8.5c1 2 1 5 0 7"/></svg>Peixes</a>
+    <a href="#diario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12a2 2 0 012 2v14a2 2 0 01-2 2H5zM9 3v18M12.5 8h3.5M12.5 12h3.5"/></svg>Diário</a>
+  </nav>
+  <button class="fresco" id="fresco" title="Atualizar a previsão"></button>
+</header>
+
+<main>
+<style>
+.dias{display:flex;gap:6px;padding-block:6px 10px}
+.dias button{flex:none;width:58px;min-height:62px;border-radius:12px;background:var(--campo);display:grid;justify-items:center;align-content:center;gap:1px;font-size:14px;line-height:1.15;position:relative}
+.dias b{font:800 25px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+.dias i{width:34px;height:5px;border-radius:3px;background:var(--linha);margin-top:4px;overflow:hidden}.dias i::after{content:"";display:block;height:100%;width:calc(var(--p)*1%);background:var(--mar);border-radius:3px}
+.dias .xx i{background:repeating-linear-gradient(135deg,var(--alerta) 0 2px,transparent 2px 5px)}.dias .xx i::after{display:none}
+.dias button[aria-pressed=true]{background:var(--fundo);color:#fff}.dias button[aria-pressed=true] i{background:#ffffff40}.dias button[aria-pressed=true] i::after{background:#fff}
+.dias button[aria-pressed=true].xx i{background:repeating-linear-gradient(135deg,#ffb3bd 0 2px,transparent 2px 5px)}
+.achado{padding-block:6px 14px}.achado p{margin-top:6px;font-size:17px;line-height:1.4;max-width:62ch}
+.aviso{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;background:var(--alertaf);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:15px;line-height:1.4}
+.aviso svg{margin-top:2px}.aviso b{color:var(--alerta)}
+.selo{display:inline-block;padding:1px 9px;border-radius:99px;font-weight:700;font-size:14px;color:#151000}.selo.amarelo{background:#ffd60a}.selo.laranja{background:#ff9a1f}.selo.vermelho{background:#e3203a;color:#fff}
+.heroi{position:relative;background:var(--fundo)}#mar{display:block;width:100%;height:270px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+#mar text{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px}#mar .rot{transition:opacity .15s}#mar .p{font:600 14px "Sofia Sans",system-ui,sans-serif}
+#mar:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.boiar{animation:boiar 2.6s ease-in-out infinite}@keyframes boiar{50%{transform:translateY(2.5px) rotate(2deg)}}
+@media(min-width:700px){#mar{height:330px}}
+.painel{background:var(--fundo);color:#fff;padding-bottom:26px}
+.tira{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:34px;position:relative}
+.cel{background:color-mix(in oklab,#fff calc(var(--p)*1%),var(--mudo));border-radius:3px;position:relative}
+.cel.xx{background:repeating-linear-gradient(135deg,#ff9fab 0 2px,#5a1138 2px 6px)}.cel.nd{background:none;box-shadow:inset 0 0 0 1px #ffffff30}
+.cel.mj::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-6px;height:4px;background:var(--boia)}
+.tira .cel{cursor:pointer}.tira .cel.sel{box-shadow:0 0 0 2px var(--fundo),0 0 0 4px #fff;z-index:1}
+.eixo{display:grid;grid-template-columns:repeat(8,1fr);font-size:14px;color:var(--espuma);padding-top:9px;line-height:1.2;font-variant-numeric:tabular-nums}
+.seg{display:flex;background:#ffffff1f;border-radius:12px;padding:3px;gap:2px}.seg button{flex:1;min-height:42px;border-radius:10px;font-weight:600;white-space:nowrap;padding:0 8px}.seg button[aria-checked=true]{background:#fff;color:#07298a}
+.agora{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:16px}.agora .num{font-size:46px}.agora .nota{font-size:30px}
+.agora button{margin-left:auto;align-self:center;min-height:40px;padding:0 16px;border-radius:99px;background:#fff;color:#07298a;font-weight:700}
+.leit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;margin:14px 0 0}.leit div{display:grid;align-content:start}.leit dt{font-size:14px;color:var(--espuma);line-height:1.2}.leit dd{margin:0}.leit .v{font:800 30px/1.1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;display:flex;align-items:center;gap:6px}.leit .v small{font:600 15px "Sofia Sans",sans-serif}.leit .s{font-size:14px;line-height:1.25;color:#e6edff}
+.seta{width:20px;height:20px;flex:none}
+.razoes{margin-top:16px;padding-top:12px;border-top:1px solid #ffffff33;display:grid;gap:4px;font-size:16px}.razoes div{display:grid;grid-template-columns:68px 1fr}.razoes b{color:var(--espuma);font-weight:600}
+@media(min-width:700px){.leit{grid-template-columns:repeat(6,minmax(0,1fr))}.seg{max-width:420px}}
+@media(min-width:900px){.dias button{width:76px}}
+</style>
+<section id="v-dia" class="vista">
+  <div class="faixa"><div class="dias scroll" id="fita" role="group" aria-label="Escolher o dia"></div></div>
+  <div class="faixa achado"><h1 id="achado">A ler a maré…</h1><p id="achado-p" class="suave"></p></div>
+  <div class="faixa" id="avisos"></div>
+  <div class="heroi"><svg id="mar" role="slider" tabindex="0" aria-label="Hora do dia sobre a curva da maré" aria-valuemin="0" aria-valuemax="1439"></svg></div>
+  <div class="painel">
+    <div class="tira" id="tira" aria-hidden="true"></div><div class="eixo" aria-hidden="true"><span>0h</span><span>3h</span><span>6h</span><span>9h</span><span>12h</span><span>15h</span><span>18h</span><span>21h</span></div>
+    <div class="faixa" style="padding-top:14px">
+      <div class="seg" id="modos" role="radiogroup" aria-label="Técnica"></div>
+      <div class="agora"><span class="num" id="r-hora"></span><span class="num nota" id="r-nota"></span><button id="b-agora" hidden>Agora</button></div>
+      <dl class="leit" id="leit"></dl>
+      <div class="razoes" id="razoes"></div>
+    </div>
+  </div>
+
+  <style>
+  .duas{display:grid;gap:0 48px}@media(min-width:900px){.duas{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+  .ir{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px}
+  .ir button{width:100%;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--linha)}
+  .ir h3 small{font:400 15px "Sofia Sans",sans-serif;color:var(--suave);margin-left:4px}.ir .q{text-align:right}.ir .d{color:var(--suave);font-size:15px;line-height:1.35}
+  .mini{grid-column:1/-1;display:grid;grid-template-columns:repeat(24,1fr);gap:1.5px;background:var(--fundo);padding:4px;border-radius:7px;margin-top:6px}.mini .cel{height:14px;border-radius:2px}.mini .cel.mj::after{bottom:-3px;height:3px;left:-1.5px;right:-1.5px}
+  .tag{color:var(--alerta);font-weight:600}
+  .lista{width:100%;border-collapse:collapse;margin-top:14px;font-size:17px}.lista th,.lista td{border-top:1px solid var(--linha);padding:9px 0;text-align:left;font-weight:400;vertical-align:baseline}.lista .num{font-size:25px}.lista td:last-child{text-align:right}.lista th{width:38%}
+  .mult{margin-top:4px;color:var(--suave);font-size:15px}
+  </style>
+  <div class="faixa duas">
+    <section class="bloco"><h2 id="ir-h">Onde ir</h2><ol class="ir" id="ir"></ol></section>
+    <section class="bloco"><h2>Maré, sol e lua</h2><table class="lista" id="astros"></table></section>
+  </div>
+
+  <style>
+  .hh{margin-top:14px;border-collapse:separate;border-spacing:0;font-family:"Sofia Sans Semi Condensed","Sofia Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:16px}
+  .hh th,.hh td{padding:7px 4px;text-align:center;min-width:44px;border-top:1px solid var(--linha);font-weight:400;white-space:nowrap}.hh thead th{border-top:0;font-weight:700}
+  .hh .name{position:sticky;left:0;background:var(--papel);text-align:left;min-width:104px;z-index:2;padding-left:0;line-height:1.15}.hh .name small{display:block;color:var(--suave);font-size:13px}
+  .hh .sel{background:var(--campo)}.hh .ac{color:var(--alerta);font-weight:700}.hh .noite{color:var(--suave)}
+  .hh thead button{min-height:32px;width:100%;font-weight:700}.hh .seta{width:16px;height:16px;display:block;margin:0 auto 1px}
+  .hh .pt span{display:block;height:20px;border-radius:4px;line-height:20px;font-size:14px;font-weight:700}
+  </style>
+  <section class="faixa bloco" style="padding-top:4px"><h2>Hora a hora</h2><div class="scroll" id="hh-s"><table class="hh" id="hh"></table></div><p class="suave" id="hh-n" style="font-size:15px;margin-top:8px"></p></section>
+
+  <style>
+  .regra{background:var(--campo);border-radius:16px;padding:16px 18px;display:grid;gap:6px}.regra.proibido{background:var(--alertaf)}.regra.proibido h3{color:var(--alerta)}
+  .passo{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--linha)}.passo span{flex:1}.passo output{min-width:84px;text-align:center;font:800 24px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+  .passo button{width:44px;height:44px;border-radius:50%;background:var(--campo);font-size:24px;font-weight:700;line-height:1}
+  .liga{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--linha);cursor:pointer}.liga input{width:24px;height:24px;accent-color:var(--mar);flex:none}
+  details{border-top:1px solid var(--linha)}details summary{padding:14px 0;font-weight:700;cursor:pointer;font-size:17px}details p,details ul{margin:0 0 12px;max-width:68ch}details ul{padding-left:20px}
+  .pe{font-size:15px;color:var(--suave);padding-block:8px 32px;display:grid;gap:8px}
+  .lig{min-height:44px;padding:0 18px;border-radius:99px;background:var(--campo);font-weight:700}
+  </style>
+  <div class="faixa duas">
+    <section class="bloco" style="padding-top:4px" id="regra"></section>
+    <section class="bloco" style="padding-top:4px"><h2>Os teus limites</h2><p class="suave" style="margin:6px 0 10px">Acima do vento a nota cai depressa. Acima do mar, nos sítios expostos, a resposta é sempre não.</p><div id="limites"></div>
+      <details><summary>Como se faz a conta</summary>
+        <p>Cada hora leva uma nota de 0 a 100. É uma regra prática feita para esta página, não um modelo testado com capturas: serve para comparar horas e dias.</p>
+        <ul><li><b>Maré.</b> Na boia, a melhor altura é perto da preia-mar. No spinning, água a correr. No fundo e jig, corrente fraca, para a chumbada segurar.</li><li><b>Vento e mar.</b> Quanto menos vento, melhor. No mar, alguma espuma ajuda e ondas grandes estragam. Conta o mar ao largo, a cerca de 25 km da costa, e com período longo a mesma altura pesa mais.</li><li><b>Luz.</b> Amanhecer e fim do dia valem mais, sol alto vale menos.</li><li><b>Pressão e períodos solunares.</b> Pesam pouco, porque a prova de que influenciam o peixe é fraca.</li><li><b>Não vás.</b> Aparece com mar acima do teu limite, aviso do IPMA de agitação marítima nos sítios expostos, trovoada ou vento laranja.</li></ul></details>
+    </section>
+  </div>
+  <footer class="faixa pe"><div id="pe" style="display:grid;gap:8px"></div><p style="display:flex;flex-wrap:wrap;gap:8px;color:var(--tinta);margin-top:6px"><button class="lig" id="b-inst" hidden>Instalar no telemóvel</button><button class="lig" id="b-part">Partilhar com quem vai contigo</button></p><p class="ios" hidden>No iPhone, toca em Partilhar e depois em Adicionar ao ecrã principal, para abrires o FISGR como uma aplicação.</p></footer>
+</section>
+
+<style>
+.mlh{list-style:none;margin:0;padding:0}.mlh button{width:100%;text-align:left;display:grid;grid-template-columns:86px 1fr auto;gap:0 14px;align-items:center;border-top:1px solid var(--linha);padding:12px 0}
+.mlh .dt{line-height:1.05}.mlh .dt b{display:block;font:800 27px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}.mlh .hs{font:800 25px/1.1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}.mlh .on{color:var(--suave);font-size:15px;line-height:1.3}.mlh .pp{text-align:right;line-height:1.15;font-size:15px}.mlh .pp b{display:block;font-size:27px}.mlh .nao{color:var(--suave)}.mlh .top button{position:relative}.mlh .top button::before{content:"";position:absolute;left:calc(-1*max(10px,2.4vw));top:14px;bottom:14px;width:5px;border-radius:3px;background:var(--boia)}
+.mapa{display:grid;gap:3px;margin-top:14px}.mapa .ln{display:grid;grid-template-columns:52px 1fr;gap:6px;align-items:center}.mapa .ln button{text-align:left;min-height:28px;font-size:15px;line-height:1;color:#fff}.mapa .cs{display:grid;grid-template-columns:repeat(24,1fr);gap:1.5px}.mapa .cel{height:26px;border-radius:2px;cursor:pointer}.mapa .cel.mj::after{bottom:0;height:4px;left:-1.5px;right:-1.5px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px;color:#e6edff;align-items:center}.leg span{display:flex;align-items:center;gap:7px}.leg i{display:inline-block;height:14px;width:26px;border-radius:3px}
+.res{width:100%;border-collapse:collapse;margin-top:12px;font-family:"Sofia Sans Semi Condensed","Sofia Sans",sans-serif;font-variant-numeric:tabular-nums}.res th,.res td{border-top:1px solid var(--linha);padding:9px 4px 9px 0;text-align:left;font-weight:400;line-height:1.2}.res thead th{border:0;color:var(--suave);font-size:14px}.res small{color:var(--suave);font-size:13px;display:block}.res .ac{color:var(--alerta);font-weight:700}
+</style>
+<section id="v-dias" class="vista" hidden>
+  <div class="faixa achado" style="padding-top:12px"><h1 id="mlh-h"></h1><p id="mlh-p" class="suave"></p></div>
+  <div class="faixa" style="padding-bottom:28px"><ol class="mlh" id="mlh"></ol></div>
+  <div class="painel" style="padding-top:24px"><div class="faixa"><h2 id="mapa-h"></h2><div class="seg" id="modos2" role="radiogroup" aria-label="Técnica" style="margin-top:14px"></div>
+    <div class="mapa" id="mapa"></div>
+    <div class="leg"><span><i style="background:linear-gradient(90deg,var(--mudo),#fff)"></i>mau a muito bom</span><span><i class="cel xx"></i>não vás</span><span><i style="background:var(--boia);height:4px"></i>melhor janela</span></div></div></div>
+  <div class="faixa bloco"><h2>Tempo e mar, dia a dia</h2><table class="res" id="res"></table><p class="suave" style="font-size:15px;margin-top:10px">Máximos entre o nascer e o pôr do sol. A partir do quarto dia a previsão é cada vez menos certa.</p></div>
+</section>
+
+<style>
+.cima{position:sticky;top:0;z-index:5;background:var(--papel);padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:8px}.mes{display:flex;align-items:center;gap:6px;justify-content:space-between}.mes button{width:48px;height:48px;border-radius:50%;background:var(--campo);font-size:24px;font-weight:700;line-height:1}
+.tm{width:100%;border-collapse:collapse;font-family:"Sofia Sans Semi Condensed","Sofia Sans",sans-serif;font-variant-numeric:tabular-nums;font-size:16px}.tm th,.tm td{border-top:1px solid var(--linha);padding:8px 6px 8px 0;text-align:left;font-weight:400;line-height:1.3;vertical-align:top}.tm thead th{border:0;color:var(--suave);font-size:14px}
+.tm tr[data-d]{cursor:pointer}.tm .hj{background:var(--campo)}.tm td b{font-weight:700}.tm td span{color:var(--suave)}.tm .dd button{text-align:left;line-height:1.1}.tm .dd b{font:800 24px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;display:block}
+.tm .co{width:64px}.co i{display:block;height:6px;border-radius:3px;background:var(--linha);margin-top:4px;overflow:hidden}.co i::after{content:"";display:block;height:100%;width:calc(var(--p)*1%);background:var(--mar)}
+.lua{width:18px;height:18px;vertical-align:-3px}
+</style>
+<section id="v-mares" class="vista" hidden>
+  <div class="cima"><div class="faixa"><div class="mes"><button id="mes-a" aria-label="Mês anterior">‹</button><h1 id="mes-h" style="text-align:center"></h1><button id="mes-s" aria-label="Mês seguinte">›</button></div></div></div><div class="faixa achado" style="padding-top:0"><p id="mes-p" class="suave" style="margin-top:0"></p></div>
+  <div class="faixa" style="padding-bottom:32px"><table class="tm" id="tm"></table><p class="suave" style="font-size:15px;margin-top:12px;max-width:68ch" id="tm-n"></p></div>
+</section>
+
+<style>
+.fil{display:flex;gap:6px;padding-block:4px 12px}.fil button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:var(--campo);font-weight:600}.fil button[aria-pressed=true]{background:var(--fundo);color:#fff}
+.px{list-style:none;margin:0;padding:0;display:grid;gap:0 48px}@media(min-width:900px){.px{grid-template-columns:1fr 1fr}}
+.px li{display:grid;grid-template-columns:82px 1fr;gap:2px 14px;border-top:1px solid var(--linha);padding:14px 0}.px .mn{font:800 40px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}.px .mn small{font:600 15px "Sofia Sans",sans-serif}.px .mn em{display:block;font:400 14px/1.2 "Sofia Sans",sans-serif;color:var(--suave)}
+.px h3 small{font:italic 400 15px "Sofia Sans",sans-serif;color:var(--suave);margin-left:4px}.px p{font-size:16px;line-height:1.4}.ms{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:8px;max-width:330px;font-size:13px;text-align:center;color:var(--suave);line-height:1.5}.ms i{font-style:normal;border-radius:4px;background:var(--campo)}.ms .f{background:var(--mar);color:#fff}.ms .h{box-shadow:0 0 0 2px var(--papel),0 0 0 4px var(--boia)}
+.rg{display:grid;gap:0 48px}@media(min-width:900px){.rg{grid-template-columns:1fr 1fr}}.rg div{border-top:1px solid #ffffff33;padding:14px 0}.rg p{margin-top:4px;color:#eaf0ff}.rg a{color:#fff}
+</style>
+<section id="v-peixes" class="vista" hidden>
+  <div class="faixa achado" style="padding-top:12px"><h1 id="px-h"></h1><p class="suave">Tamanho mínimo da tabela da DGRM de 26/02/2026, igual para pesca lúdica e profissional. Os meses fortes são indicativos.</p></div>
+  <div class="faixa"><div class="fil scroll" id="fil" role="group" aria-label="Filtrar peixes"></div><ul class="px" id="px"></ul></div>
+  <div class="painel" style="padding-top:28px;margin-top:20px"><div class="faixa"><h2>Regras a saber em Viana</h2><p style="margin:8px 0 14px;color:#eaf0ff;max-width:68ch">Lidas nos documentos oficiais a 30/12/2026. Podem mudar, sobretudo com o regulamento europeu de 2027: na dúvida, confirma na fonte.</p><div class="rg" id="rg"></div></div></div>
+</section>
+
+<style>
+.fm{display:grid;gap:12px;background:var(--campo);border-radius:18px;padding:18px;margin-bottom:24px}.fm .g{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:700px){.fm .g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fm label{display:grid;gap:4px;font-size:15px;font-weight:600;align-content:start}.fm input:not([type=checkbox]),.fm select{width:100%;min-height:46px;font-size:16px;font-weight:400;border:1.5px solid var(--linha);border-radius:10px;background:var(--papel);padding:0 12px;appearance:none;-webkit-appearance:none}.fm .c2{grid-column:span 2}.fm select{background:linear-gradient(45deg,transparent 50%,var(--suave) 50%) right 19px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--suave) 50%) right 12px center/7px 7px no-repeat,var(--papel);padding-right:32px}
+.fm .bt{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.forte{min-height:48px;padding:0 24px;border-radius:99px;background:var(--mar);color:#fff;font-weight:700}
+.fm .dica{font-size:15px;font-weight:600}.fm .dica.mau{color:var(--alerta)}
+.di{list-style:none;margin:0;padding:0}.di li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;border-top:1px solid var(--linha);padding:14px 0}.di p{font-size:15px;color:var(--suave);line-height:1.4}.di .ac{display:flex;gap:6px}.di .ac button{min-height:40px;padding:0 12px;border-radius:99px;background:var(--campo);font-size:15px;font-weight:600}
+.copia{border-top:1px solid var(--linha);padding-block:20px 32px;display:grid;gap:8px;max-width:68ch}.copia .bt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.copia label{display:inline-flex;align-items:center;cursor:pointer;position:relative}.copia input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}.copia label:focus-within{outline:3px solid var(--foco);outline-offset:2px}
+.bars{display:grid;gap:8px;margin:12px 0 28px;max-width:560px}.bars div{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center}.bars i{display:flex;align-items:center;gap:8px;font-style:normal}.bars i::before{content:"";height:16px;border-radius:0 4px 4px 0;background:var(--mar);width:calc(var(--w)*1%);min-width:2px}
+</style>
+<section id="v-diario" class="vista" hidden>
+  <div class="faixa achado" style="padding-top:12px"><h1 id="di-h">Diário</h1><p class="suave" id="di-p"></p></div>
+  <div class="faixa">
+    <form class="fm" id="fm" autocomplete="off">
+      <div class="g">
+        <label>Peixe<select id="f-peixe"></select></label>
+        <label>Comprimento (cm)<input id="f-cm" inputmode="decimal" placeholder="38"></label>
+        <label>Quantos<input id="f-n" inputmode="numeric" placeholder="1"></label>
+        <label>Técnica<select id="f-modo"></select></label>
+        <label class="c2">Local<select id="f-local"></select></label>
+        <label class="c2">Quando (vazio é agora)<input id="f-t" type="datetime-local"></label>
+        <label class="c2">Isco ou amostra<input id="f-isco" list="iscos" placeholder="Vinil 12 cm, cabeçote 20 g"><datalist id="iscos"></datalist></label>
+        <label class="c2">Notas<input id="f-notas" placeholder="Junto à pedra grande"></label>
+      </div>
+      <p class="dica" id="f-dica" hidden></p>
+      <div class="bt"><button class="forte" type="submit" id="f-ok">Guardar</button><button type="button" class="lig" id="f-x" hidden style="background:var(--papel)">Cancelar</button><span id="f-msg" role="status" style="font-size:15px"></span></div>
+    </form>
+    <div id="di-g"></div>
+    <ul class="di" id="di"></ul>
+    <div class="copia"><h2>Cópia de segurança</h2>
+      <p>O diário fica só neste aparelho, neste navegador. Exporta-o de vez em quando: o ficheiro CSV abre numa folha de cálculo e serve para o recuperar aqui, ou noutro telemóvel.</p><p class="ios" hidden>No iPhone, adiciona primeiro o FISGR ao ecrã principal: sem isso, o Safari pode apagar o diário se passares uma semana sem o abrir.</p>
+      <p class="bt"><button class="lig" id="b-csv" hidden>Exportar em CSV</button><label class="lig">Recuperar de um CSV<input type="file" id="f-csv" accept=".csv,text/csv"></label><span id="csv-m" role="status"></span></p></div>
+  </div>
+</section>
+</main>
+
+<style>
+dialog{border:0;padding:0;background:var(--papel);color:var(--tinta);width:min(560px,100vw);max-width:100vw;max-height:88vh;border-radius:22px 22px 0 0;margin:auto auto 0}dialog::backdrop{background:#04103299}
+@media(min-width:700px){dialog{border-radius:22px;margin:auto}}
+.dl{padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}.dl header{display:flex;align-items:center;justify-content:space-between;gap:12px}.dl header button{width:44px;height:44px;border-radius:50%;background:var(--campo);font-size:22px}
+.dl h3{margin:18px 0 4px}.dl .l{display:flex;border-top:1px solid var(--linha)}.dl .l>button:first-child{flex:1;text-align:left;min-height:50px;font-size:17px}.dl .l>button:first-child[aria-current]{font-weight:700}.dl .l>button:last-child{width:50px}.dl .l svg{width:22px;height:22px;stroke:var(--mar);stroke-width:2;fill:none;stroke-linejoin:round}.dl .l [aria-pressed=true] svg{fill:var(--mar)}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-h"><div class="dl"><header><h2 id="dlg-h" tabindex="-1" style="outline:0">Onde vais pescar?</h2><button id="dlg-x" aria-label="Fechar">×</button></header><p class="suave" style="margin-top:6px">A estrela junta o sítio à comparação do dia.</p><div id="dlg-l"></div><div id="dlg-g" hidden style="padding-top:16px"><button class="lig" id="b-gps">Usar a minha localização</button> <span id="gps-m" class="suave" style="font-size:15px"></span></div></div></dialog>
+
+<script src="nucleo.js"></script>
+<script src="locais.js"></script>
+<script src="peixes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
